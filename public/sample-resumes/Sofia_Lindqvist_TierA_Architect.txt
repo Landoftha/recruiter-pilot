@@ -1,0 +1,18 @@
+SOFIA LINDQVIST
+Principal Distributed Systems & Cloud Platform Engineer
+Email: sofia.lindqvist@nordiccloud.se | Location: Stockholm, Sweden (Remote)
+LinkedIn: linkedin.com/in/sofialindqvist-cloud | GitHub: github.com/slindqvist-k8s
+Portfolio: https://sofialindqvist.dev
+
+PROFESSIONAL SUMMARY
+8.5 years of production software and infrastructure engineering experience building mission-critical distributed backends in Go, Python, and TypeScript. Architected multi-region Kubernetes platforms and Kafka + gRPC streaming pipelines sustaining 90,000 RPS with 99.995% availability across AWS.
+
+EMPLOYMENT HISTORY
+Principal Platform & Backend Engineer — NordPay Payments Core (2021 - Present | 5.0 years)
+- Led architecture of 24 distributed Go and TypeScript microservices communicating over gRPC and Apache Kafka (85,000+ RPS peak across 3 AWS regions).
+- Designed multi-terabyte PostgreSQL sharding strategy, Redis cluster caching, and ClickHouse real-time fraud telemetry pipelines.
+- Automated multi-cluster AWS EKS provisioning using Terraform, ArgoCD, Cilium eBPF networking, and OpenTelemetry + Prometheus observability.
+
+Senior Backend Engineer — FjordStream Data Systems (2017 - 2021 | 3.5 years)
+- Built high-throughput telemetry collectors in Go and Python processing 3.2 billion events daily into Kafka and PostgreSQL.
+- Reduced p99 RPC latency by 64% by migrating JSON-over-HTTP services to Protobuf/gRPC with Envoy load balancing.

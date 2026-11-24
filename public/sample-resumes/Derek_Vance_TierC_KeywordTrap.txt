@@ -1,0 +1,15 @@
+DEREK VANCE
+Software Developer
+Email: derek.vance.dev99@gmail.com | Location: Denver, CO
+GitHub: github.com/derekvance-learn
+
+TECHNICAL SKILLS: Go, Rust, Python, TypeScript, Next.js, React, gRPC, Apache Kafka, Microservices, Kubernetes, AWS, GCP, Terraform, Docker, PostgreSQL, ClickHouse, Redis, OpenTelemetry, Prometheus
+
+EXPERIENCE
+IT Support & Junior Scripting Intern — MountainView Logistics (2025 - Present | 0.8 years)
+- Maintained internal Excel macros and wrote 3 small Python scripts to rename CSV files on a shared Windows folder.
+- Assisted employees with password resets and printer configuration.
+
+PERSONAL COURSEWORK & TUTORIALS
+- "Distributed Systems in Go & Kafka Masterclass" (Coursera): Cloned instructor repository and ran docker-compose up locally to test a toy gRPC message echo service.
+- "Kubernetes & Terraform in 60 Minutes": Watched video series and created a local Kind cluster with 1 nginx pod.
