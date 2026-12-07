@@ -15,7 +15,13 @@ export const TRANSLATIONS = {
       privacyShield: 'Proteção LGPD / GDPR',
       privacyTooltip: 'Alternar mascaramento de dados pessoais (LGPD/GDPR)',
       geminiLive: 'Gemini 2.5 Ativo',
-      engineStatus: 'Motor: Antigravity + Gemini',
+      engineStatus: 'Motor Local (Demo)',
+    },
+    demoBanner: {
+      badge: 'Demo • Motor Local',
+      message:
+        'Esta demonstração usa o motor semântico local integrado (sem consumo de tokens de API). Opcionalmente, você pode informar sua própria chave Gemini nesta sessão.',
+      ctaBtn: 'Usar chave Gemini',
     },
     kpis: {
       timeSavedTitle: 'Tempo de Triagem Economizado (Meta: 75%)',
@@ -55,7 +61,7 @@ export const TRANSLATIONS = {
       outreachSent: 'Convite Enviado',
       hmCardReady: 'Card Gestor Pronto',
       outreachStaged: 'Mensagem Pronta',
-      parseTime: 's leitura',
+      parseTime: 'leitura',
       selectPrompt:
         'Selecione ou envie um currículo para inspecionar a avaliação contextual.',
     },
@@ -305,7 +311,13 @@ export const TRANSLATIONS = {
       privacyShield: 'GDPR Privacy Shield',
       privacyTooltip: 'Toggle GDPR/CCPA PII Masking',
       geminiLive: 'Gemini 2.5 Live',
-      engineStatus: 'Engine: Antigravity + Gemini',
+      engineStatus: 'Local Engine (Demo)',
+    },
+    demoBanner: {
+      badge: 'Demo • Local Engine',
+      message:
+        'This public demo runs on the built-in local semantic engine (zero API token cost). Optionally, you can provide your own Gemini key for this session.',
+      ctaBtn: 'Use Gemini Key',
     },
     kpis: {
       timeSavedTitle: 'Screening Time Saved (Goal: 75%)',
@@ -345,7 +357,7 @@ export const TRANSLATIONS = {
       outreachSent: 'Outreach Sent',
       hmCardReady: 'HM Card Ready',
       outreachStaged: 'Outreach Staged',
-      parseTime: 's parse',
+      parseTime: 'parse',
       selectPrompt:
         'Select or upload a candidate resume to inspect contextual evaluation.',
     },

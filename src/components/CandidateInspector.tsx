@@ -7,6 +7,7 @@ import {
   TechSkillItem,
 } from '@/types/recruitment';
 import { maskEmail, maskName, maskUrl } from '@/lib/privacy';
+import { formatProcessingTime } from '@/lib/format';
 import { Language, TRANSLATIONS } from '@/lib/i18n';
 import {
   AtsOptimizationResult,
@@ -259,7 +260,7 @@ export function CandidateInspector({
               </span>
               <span className="inline-flex items-center gap-1 rounded-md bg-indigo-500/10 border border-indigo-500/30 px-2 py-0.5 text-[11px] text-indigo-300">
                 <Clock className="h-3 w-3" />
-                {(orcaWorkflow.processingTimeMs / 1000).toFixed(2)}s ({t.slaLabel})
+                {formatProcessingTime(orcaWorkflow.processingTimeMs)} ({t.slaLabel})
               </span>
             </div>
 

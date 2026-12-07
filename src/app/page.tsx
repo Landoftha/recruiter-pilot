@@ -15,6 +15,7 @@ import {
 import { CandidateInspector } from '@/components/CandidateInspector';
 import { JobDescriptionModal } from '@/components/JobDescriptionModal';
 import { maskEmail, maskName } from '@/lib/privacy';
+import { formatProcessingTime } from '@/lib/format';
 import { Language, TRANSLATIONS } from '@/lib/i18n';
 import {
   Activity,
@@ -25,6 +26,7 @@ import {
   FileText,
   Filter,
   Globe,
+  Info,
   KeyRound,
   Lock,
   Play,
@@ -229,14 +231,12 @@ export default function RecruiterPilotDashboard() {
     const tierCCount = candidates.filter(
       (c) => c.evaluation.tier === 'Tier C'
     ).length;
-    const avgLatencySec = (
+    const avgLatencyMs =
       candidates.reduce(
         (acc, c) => acc + c.orcaWorkflow.processingTimeMs,
         0
-      ) /
-      total /
-      1000
-    ).toFixed(2);
+      ) / total;
+    const avgLatencyFormatted = formatProcessingTime(avgLatencyMs);
     const falsePositivesTotal = candidates.reduce(
       (acc, c) => acc + c.evaluation.falsePositivesCaught.length,
       0
@@ -245,7 +245,7 @@ export default function RecruiterPilotDashboard() {
       tierACount,
       tierBCount,
       tierCCount,
-      avgLatencySec,
+      avgLatencyFormatted,
       falsePositivesTotal,
     };
   }, [candidates]);
@@ -607,6 +607,26 @@ export default function RecruiterPilotDashboard() {
 
       {/* Main Content Container */}
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 py-5 space-y-5">
+        {/* Local Engine Demo Notice Banner */}
+        {!geminiApiKey.trim() && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-xs text-cyan-100">
+            <div className="flex items-center gap-2.5">
+              <Info className="h-4 w-4 text-cyan-400 shrink-0" />
+              <span className="rounded-full border border-cyan-400/40 bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300 shrink-0">
+                {t.demoBanner.badge}
+              </span>
+              <span className="text-slate-200">{t.demoBanner.message}</span>
+            </div>
+            <button
+              onClick={() => setIsApiModalOpen(true)}
+              className="flex items-center gap-1.5 rounded-lg border border-cyan-400/30 bg-slate-900/70 hover:bg-slate-800 px-3 py-1 text-[11px] font-semibold text-cyan-200 transition cursor-pointer shrink-0"
+            >
+              <KeyRound className="h-3 w-3 text-cyan-400" />
+              <span>{t.demoBanner.ctaBtn}</span>
+            </button>
+          </div>
+        )}
+
         {/* PRD Section 3: Goals & Success Metrics Strip */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div className="rounded-2xl border border-slate-800/90 bg-[#0d1322] p-4 flex items-center justify-between">
@@ -660,7 +680,7 @@ export default function RecruiterPilotDashboard() {
               </span>
               <div className="flex items-baseline gap-2 mt-1">
                 <span className="text-2xl font-extrabold text-indigo-400">
-                  {metrics.avgLatencySec}s
+                  {metrics.avgLatencyFormatted}
                 </span>
                 <span className="text-xs text-emerald-400 font-medium">
                   {t.kpis.withinSla}
@@ -967,9 +987,9 @@ export default function RecruiterPilotDashboard() {
                             : t.pipeline.outreachStaged}
                         </span>
                         <span className="font-mono">
-                          {(cand.orcaWorkflow.processingTimeMs / 1000).toFixed(
-                            2
-                          )}
+                          {formatProcessingTime(
+                            cand.orcaWorkflow.processingTimeMs
+                          )}{' '}
                           {t.pipeline.parseTime}
                         </span>
                       </div>

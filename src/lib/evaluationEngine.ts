@@ -17,6 +17,10 @@ import {
   type TechCatalogItem,
 } from '@/lib/techCatalog';
 
+import { formatProcessingTime } from '@/lib/format';
+
+export { formatProcessingTime };
+
 interface RawAnalysisResult {
   parsedResume: StandardizedResumeSchema;
   evaluation: ContextualEvaluation;
@@ -1011,14 +1015,14 @@ export function buildOrcaWorkflowState(
         timestamp: nowTime,
         actor: 'Antigravity Scorer',
         event: isPt
-          ? `Avaliado via ${evaluation.evaluatedBy} em ${(
-              processingTimeMs / 1000
-            ).toFixed(2)}s (SLA <15s). Classificado como ${evaluation.tier} (${
+          ? `Avaliado via ${evaluation.evaluatedBy} em ${formatProcessingTime(
+              processingTimeMs
+            )} (SLA <15s). Classificado como ${evaluation.tier} (${
               evaluation.overallScore
             }/100).`
-          : `Evaluated via ${evaluation.evaluatedBy} in ${(
-              processingTimeMs / 1000
-            ).toFixed(2)}s (SLA <15s). Assigned ${evaluation.tier} (${
+          : `Evaluated via ${evaluation.evaluatedBy} in ${formatProcessingTime(
+              processingTimeMs
+            )} (SLA <15s). Assigned ${evaluation.tier} (${
               evaluation.overallScore
             }/100).`,
       },
@@ -1050,7 +1054,7 @@ export async function processResumeSubmission(params: {
   lang?: 'pt' | 'en';
 }): Promise<CandidateApplication> {
   const lang = params.lang || 'pt';
-  const startTime = Date.now();
+  const startTime = performance.now();
   const { parsedResume, evaluation } = await analyzeResumeWithAI(
     params.rawText,
     params.fileName,
@@ -1058,8 +1062,7 @@ export async function processResumeSubmission(params: {
     params.apiKey,
     lang
   );
-  // Ensure realistic minimum telemetry display (e.g., 1.4s - 3.8s) and strict <15s SLA check
-  const elapsedMs = Math.max(1420, Date.now() - startTime);
+  const elapsedMs = Math.max(1, Math.round(performance.now() - startTime));
   const orcaWorkflow = buildOrcaWorkflowState(
     parsedResume,
     evaluation,

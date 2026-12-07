@@ -5,6 +5,8 @@ import {
   extractYearsOfExperience,
   evaluateResumeLocally,
   buildOrcaWorkflowState,
+  processResumeSubmission,
+  formatProcessingTime,
 } from '@/lib/evaluationEngine';
 import { parseJobDescriptionLocally } from '@/lib/jdParser';
 import { optimizeResumeLocally } from '@/lib/atsBeaterEngine';
@@ -155,4 +157,37 @@ test('buildOrcaWorkflowState e utilitários de privacidade LGPD/GDPR', () => {
     maskUrl('https://github.com/usuario-real', true),
     'https://github.com/[redacted-id]'
   );
+});
+
+test('processResumeSubmission: mede tempo real sem piso artificial de 1,42s e formata latência', async () => {
+  const prevKey = process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  try {
+    const job = INITIAL_JOB_DESCRIPTIONS[0];
+    const result = await processResumeSubmission({
+      rawText:
+        'ANA COSTA\nDesenvolvedora Full Stack Sênior com 5 anos de experiência\nJava, Spring Boot, React, PostgreSQL, Docker, Kubernetes, AWS.',
+      fileName: 'Ana_Costa.txt',
+      fileFormat: 'TXT',
+      job,
+      lang: 'pt',
+    });
+
+    assert.equal(
+      result.evaluation.evaluatedBy,
+      'Antigravity Contextual Engine (Local)'
+    );
+    assert.ok(result.orcaWorkflow.processingTimeMs >= 1);
+    assert.ok(
+      result.orcaWorkflow.processingTimeMs < 1420,
+      `Esperado tempo real (<1420ms), recebido ${result.orcaWorkflow.processingTimeMs}ms`
+    );
+    assert.equal(formatProcessingTime(12), '12ms');
+    assert.equal(formatProcessingTime(0.2), '1ms');
+    assert.equal(formatProcessingTime(1420), '1.42s');
+  } finally {
+    if (prevKey !== undefined) {
+      process.env.GEMINI_API_KEY = prevKey;
+    }
+  }
 });
