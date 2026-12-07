@@ -1,10 +1,13 @@
 # RecruiterPilot — Automação Inteligente de Triagem Técnica & Otimizador ATS
 
+[![Demo Ao Vivo](https://img.shields.io/badge/Demo%20Ao%20Vivo-Vercel-000000?logo=vercel)](https://recruiter-pilot-mu.vercel.app/)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?logo=tailwindcss)
 ![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini%20%2B%20Local%20Engine-6366f1)
 ![LGPD & GDPR](https://img.shields.io/badge/Privacidade-LGPD%20%2F%20GDPR-10b981)
+
+> **Demo online:** [recruiter-pilot-mu.vercel.app](https://recruiter-pilot-mu.vercel.app/) *(roda no motor semântico local integrado, sem necessidade de chave de API).*
 
 O **RecruiterPilot** é uma aplicação full-stack criada para resolver dois lados da triagem técnica em tecnologia:
 
@@ -59,6 +62,7 @@ O **RecruiterPilot** é uma aplicação full-stack criada para resolver dois lad
 │   │   ├── jdParser.ts           # Parser de descrições de vagas (usa techCatalog.ts)
 │   │   ├── atsBeaterEngine.ts    # Motor do Otimizador ATS Beater
 │   │   ├── i18n.ts               # 👈 ONDE EDITAR textos e traduções (PT-BR e EN)
+│   │   ├── format.ts             # Formatação de latência real (ms / s)
 │   │   └── privacy.ts            # Utilitários de mascaramento de PII (LGPD/GDPR)
 │   └── types/
 │       └── recruitment.ts        # Schemas TypeScript padronizados (PRD)
@@ -101,7 +105,7 @@ O **RecruiterPilot** é uma aplicação full-stack criada para resolver dois lad
      ```bash
      cp .env.example .env.local
      ```
-   - Você também pode informar a chave diretamente pela interface clicando em **Motor: Antigravity + Gemini** (ela fica apenas na memória da sessão atual).
+   - Você também pode informar a chave diretamente pela interface clicando em **Motor Local (Demo)** (ela fica apenas na memória da sessão atual).
    - **Sem a chave**, todas as funcionalidades operam normalmente usando o motor contextual local.
 
 4. **Inicie o servidor de desenvolvimento:**
